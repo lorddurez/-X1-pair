@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>ɖʊʀɛʐ☆X1 Pair</title>
+</head>
+<body>
+  <h2>ɖʊʀɛʐ☆X1 Pair Code</h2>
+  <input id="phone" placeholder="234XXXXXXXXXX">
+  <button onclick="pair()">PAIR</button>
+  <pre id="code"></pre>
+
+  <script>
+    async function pair() {
+      const phone = document.getElementById("phone").value;
+      const res = await fetch("/pair", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ phone })
+      });
+      const data = await res.json();
+      document.getElementById("code").innerText = data.code;
+    }
+  </script>
+</body>
+</html>
